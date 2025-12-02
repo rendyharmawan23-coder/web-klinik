@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register Pasien</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+    <!-- Include the header fragment -->
+    <div th:replace="element/header :: header"></div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header text-center bg-primary text-white">
+                        <h2>Register Pasien</h2>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- Success or Error Message -->
+                        <div th:if="${message != null}" class="alert alert-success" role="alert">
+                            <span th:text="${message}"></span>
+                        </div>
+                        <div th:if="${error != null}" class="alert alert-danger" role="alert">
+                            <span th:text="${error}"></span>
+                        </div>
+
+                        <form action="/register" method="post">
+                            <div class="form-group">
+                                <label for="nama">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="nama" name="nama" th:value="${pasien.nama}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="alamat">Alamat</label>
+                                <input type="text" class="form-control" id="alamat" name="alamat" th:value="${pasien.alamat}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="noTelepon">Nomor Telepon</label>
+                                <input type="text" class="form-control" id="noTelepon" name="noTelepon" th:value="${pasien.noTelepon}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" th:value="${pasien.email}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Konfirmasi Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block mt-3">Register</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <p>Sudah punya akun? <a href="/login">Login di sini</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the footer fragment -->
+    <div th:replace="element/footer :: footer"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

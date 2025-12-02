@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Kelola Pasien - Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+    <!-- Include the header fragment -->
+    <div th:replace="element/header-admin :: header"></div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header text-center bg-primary text-white">
+                        <h2>Kelola Pasien</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Success or Error Message -->
+                        <div th:if="${message != null}" class="alert alert-success" role="alert">
+                            <span th:text="${message}"></span>
+                        </div>
+                        <div th:if="${error != null}" class="alert alert-danger" role="alert">
+                            <span th:text="${error}"></span>
+                        </div>
+
+                        <!-- Button to Add New Pasien -->
+                        <div class="mb-3">
+                            <a href="/admin/pasien/add" class="btn btn-success">Tambah Pasien Baru</a>
+                        </div>
+
+                        <!-- Pasien Table -->
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                    <th>Nomor Telepon</th>
+                                    <th>Alamat</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Loop through the list of Pasien -->
+                                <tr th:each="pasien : ${pasiens}">
+                                    <td th:text="${pasien.id}"></td>
+                                    <td th:text="${pasien.nama}"></td>
+                                    <td th:text="${pasien.email}"></td>
+                                    <td th:text="${pasien.noTelepon}"></td>
+                                    <td th:text="${pasien.alamat}"></td>
+                                    <td>
+                                        <!-- Edit and Delete buttons -->
+                                        <a th:href="@{/admin/pasien/edit/{id}(id=${pasien.id})}" class="btn btn-warning btn-sm">Edit</a>
+                                        <a th:href="@{/admin/pasien/delete/{id}(id=${pasien.id})}" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Apakah Anda yakin ingin menghapus pasien ini?')">Delete</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the footer fragment -->
+    <div th:replace="element/footer :: footer"></div>
+
+    <!-- Bootstrap JS -->
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

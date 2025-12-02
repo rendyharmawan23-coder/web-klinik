@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Pembayaran</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h3 class="mb-3">Daftar Pembayaran</h3>
+
+    <a th:href="@{/pembayaran/tambah}" class="btn btn-primary mb-3">
+        + Tambah Pembayaran
+    </a>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>ID Pendaftaran</th>
+                    <th>Jumlah</th>
+                    <th>Metode</th>
+                    <th>Status</th>
+                    <th>Tanggal</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${pembayarans}">
+                    <td th:text="${p.id}">1</td>
+                    <td th:text="${p.pendaftaran.id}">1</td>
+                    <td th:text="${p.jumlah}">0</td>
+                    <td th:text="${p.metode}">Tunai</td>
+                    <td>
+                        <span th:text="${p.status}"
+                              th:classappend="${p.status == 'Lunas'} ? 'badge bg-success' : 'badge bg-warning'">
+                            Lunas
+                        </span>
+                    </td>
+                    <td th:text="${p.tanggal}">2025-01-01</td>
+                    <td>
+                        <a th:href="@{'/pembayaran/hapus/' + ${p.id}}"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Yakin hapus data ini?')">
+                            Hapus
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

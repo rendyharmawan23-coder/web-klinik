@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tambah Pendaftaran</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+    <!-- Include the header fragment -->
+    <div th:replace="element/header-pasien :: header"></div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header text-center bg-primary text-white">
+                        <h2>Tambah Pendaftaran</h2>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- Success or Error Message -->
+                        <div th:if="${message != null}" class="alert alert-success" role="alert">
+                            <span th:text="${message}"></span>
+                        </div>
+                        <div th:if="${error != null}" class="alert alert-danger" role="alert">
+                            <span th:text="${error}"></span>
+                        </div>
+
+                        <!-- Form Tambah Pendaftaran -->
+                        <form th:action="@{/pasien/pendaftaran/save}" method="post">
+                            <div class="form-group">
+                                <label for="dokter">Pilih Dokter</label>
+                                <select class="form-control" id="dokter" name="dokterId" required>
+                                    <option value="" disabled selected>Pilih Dokter</option> <!-- Default empty option -->
+                                    <option th:each="dokter : ${dokters}" 
+                                        th:value="${dokter.id}" 
+                                        th:text="${dokter.nama} + ' - ' + ${dokter.spesialis}"></option>
+                                </select>
+                            </div>                            
+                            <div class="form-group">
+                                <label for="diagnosa" class="form-label">Diagnosa</label>
+                                <textarea id="diagnosa" name="diagnosa" class="form-control" rows="4"></textarea>
+                            </div>   
+                            <div class="form-group">
+                                <label for="tanggalDaftar">Tanggal Daftar</label>
+                                <input type="date" class="form-control" id="tanggalDaftar" name="tanggalDaftar" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block mt-3">Simpan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the footer fragment -->
+    <div th:replace="element/footer :: footer"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

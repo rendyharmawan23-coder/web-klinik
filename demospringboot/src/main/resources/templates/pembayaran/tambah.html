@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Pembayaran</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h3>Tambah Pembayaran</h3>
+
+    <form th:action="@{/pembayaran/simpan}" th:object="${pembayaran}" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Pendaftaran</label>
+            <select name="pendaftaranId" class="form-select" required>
+                <option value="">-- Pilih Pendaftaran --</option>
+                <option th:each="pd : ${pendaftaranList}"
+                        th:value="${pd.id}"
+                        th:text="${pd.id + ' - ' + pd.pasien.nama}">
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Jumlah</label>
+            <input type="number" step="0.01" class="form-control" th:field="*{jumlah}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Metode</label>
+            <select class="form-select" th:field="*{metode}">
+                <option value="Tunai">Tunai</option>
+                <option value="Transfer">Transfer</option>
+                <option value="E-Wallet">E-Wallet</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" th:field="*{status}">
+                <option value="Lunas">Lunas</option>
+                <option value="Pending">Pending</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Keterangan</label>
+            <input type="text" class="form-control" th:field="*{keterangan}">
+        </div>
+
+        <button type="submit" class="btn btn-success">Simpan</button>
+        <a th:href="@{/pembayaran}" class="btn btn-secondary">Kembali</a>
+    </form>
+</div>
+</body>
+</html>

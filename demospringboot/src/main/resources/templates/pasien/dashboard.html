@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+    <!-- Include the header fragment -->
+    <div th:replace="element/header-pasien :: header"></div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card shadow">
+                    <div class="card-header text-center bg-primary text-white">
+                        <h2>Pasien Dashboard</h2>
+                    </div>
+                    <div class="card-body">
+                        <h4>Welcome to the Pasien Dashboard!</h4>
+
+                        <p>You can register</p>
+                        
+                        <!-- Action Buttons -->
+                        <div class="row">
+
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">Lakukan Pendaftaran</h5>
+                                        <p class="card-text">Lihat pendaftaran</p>
+                                        <a href="/pasien/pendaftaran" class="btn btn-primary">Lihat pendaftaran</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">Kelola</h5>
+                                        <p class="card-text">Configure system settings.</p>
+                                        <a href="/admin/settings" class="btn btn-primary">System Settings</a>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+
+                        <hr>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the footer fragment -->
+    <div th:replace="element/footer :: footer"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
